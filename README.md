@@ -9,7 +9,7 @@ Este repositório é um template para os grupos da disciplina. A proposta é com
 - Igor Caetano Tibério Figueiredo
 - Brendon Leonardo Martins Alves
 - Danilo Amaral Nadu
-- Brendon Leonardo Martins Alves
+- Vinicius Reis Camelo Da Cruz
 
 ## Estrutura do projeto
 
