@@ -1,6 +1,4 @@
-from src.jogo import executar_jogo
-
+from src.professor_exe import executar
 
 if __name__ == "__main__":
-    # Ponto de entrada da aplicação.
-    executar_jogo()
+    executar()
