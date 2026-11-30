@@ -2,7 +2,7 @@
 import pygame
 
 from src import regras, questoes, historico, detector_ia
-from src.interface import *  # noqa: F401,F403  (cores, painéis, botões, ícones)
+from src.interface import *  
 from src.interface import (
     LARGURA, ALTURA, COR_TEXTO, COR_TEXTO_CLARO, COR_TEXTO_ESCURO, COR_DESTAQUE,
     COR_AZUL, COR_VERDE, COR_AMARELO, COR_LARANJA, COR_VERMELHO, COR_PAPEL,
@@ -11,7 +11,7 @@ from src.interface import (
 
 CENTRO = LARGURA // 2
 
-# ---------------------------------------------------------------- botões
+
 BOTOES_MENU = {
     "jogar": criar_botao("Jogar", 400, 290, 300, 58, icone="play"),
     "historico": criar_botao("Último histórico", 400, 360, 300, 52, icone="prancheta"),
@@ -69,7 +69,7 @@ def cor_da_dificuldade(chave):
     return {"facil": COR_VERDE, "medio": COR_AMARELO, "dificil": COR_VERMELHO}[chave]
 
 
-# ---------------------------------------------------------------- menu e instruções
+
 def desenhar_menu(tela, fontes, mouse):
     """Tela inicial com o título e os botões do menu."""
     desenhar_fundo(tela)
@@ -144,7 +144,7 @@ def desenhar_dificuldade(tela, fontes, mouse):
     desenhar_botao(tela, fontes, BOTAO_VOLTAR, mouse)
 
 
-# ---------------------------------------------------------------- barra de status
+
 def desenhar_barra_status(tela, fontes, estado):
     """Barra superior: dia, caso, pontos, reputação e contadores."""
     pygame.draw.rect(tela, COR_PAINEL, (0, 0, LARGURA, 66))
@@ -177,7 +177,7 @@ def desenhar_barra_status(tela, fontes, estado):
                    fontes["pequena"], COR_TEXTO_CLARO, LARGURA - 20, 24, "dir")
 
 
-# ---------------------------------------------------------------- correção
+
 def _desenhar_prova(tela, fontes, caso):
     painel(tela, (20, 80, 600, 345), COR_PAPEL, (200, 192, 170))
     x, y = 45, 94
@@ -191,7 +191,7 @@ def _desenhar_prova(tela, fontes, caso):
     y = desenhar_paragrafo(tela, caso["pergunta"], fontes["negrito"], COR_TEXTO_ESCURO, x, y + 16, 550) + 6
     desenhar_texto(tela, "RESPOSTA DO ALUNO", fontes["mini"], (110, 110, 130), x, y)
     desenhar_paragrafo(tela, caso["resposta"], fontes["normal"], COR_TEXTO_ESCURO, x, y + 16, 550, 2)
-    # balão com a mensagem do aluno
+ 
     pygame.draw.rect(tela, (225, 232, 245), (35, 360, 570, 52), border_radius=10)
     desenhar_icone(tela, "pessoa", 56, 386, 22, (80, 100, 150))
     desenhar_paragrafo(tela, "\"{}\"".format(caso["mensagem"]), fontes["pequena"],
@@ -288,7 +288,7 @@ def desenhar_correcao(tela, fontes, estado, mouse):
     desenhar_texto(tela, "H histórico  ·  ESC menu", fontes["mini"], COR_TEXTO_CLARO, CENTRO, 674, "centro")
 
 
-# ---------------------------------------------------------------- resultado e dias
+
 def desenhar_resultado(tela, fontes, estado, mouse):
     """Feedback depois da decisão."""
     desenhar_fundo(tela)
@@ -375,7 +375,7 @@ def desenhar_fim_jogo(tela, fontes, estado, mouse, recorde=0):
         desenhar_botao(tela, fontes, botao, mouse)
 
 
-# ---------------------------------------------------------------- histórico e ranking
+
 def total_paginas(casos):
     """Quantidade de páginas da tabela de histórico."""
     return max(1, (len(casos) + LINHAS_POR_PAGINA - 1) // LINHAS_POR_PAGINA)

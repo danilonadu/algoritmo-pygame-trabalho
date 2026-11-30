@@ -38,7 +38,7 @@ def criar_fontes():
     }
 
 
-# ---------------------------------------------------------------- fundo e painéis
+
 def desenhar_fundo(tela):
     """Desenha o fundo em degradê vertical (guardado em cache)."""
     tamanho = tela.get_size()
@@ -69,7 +69,6 @@ def cabecalho_painel(tela, fontes, rect, titulo, icone, cor=COR_DESTAQUE):
     desenhar_texto(tela, titulo, fontes["negrito"], cor, rect[0] + 48, rect[1] + 11)
 
 
-# ---------------------------------------------------------------- texto
 def desenhar_texto(tela, texto, fonte, cor, x, y, alinhar="esq"):
     """Escreve texto alinhado à esquerda, ao centro ou à direita de x."""
     imagem = fonte.render(texto, True, cor)
@@ -109,7 +108,7 @@ def desenhar_paragrafo(tela, texto, fonte, cor, x, y, largura, espaco=3):
     return y
 
 
-# ---------------------------------------------------------------- botões
+
 def criar_botao(texto, x, y, largura, altura, cor=COR_BOTAO, icone=None):
     """Cria um botão (dicionário com texto, retângulo, cor e ícone)."""
     return {"texto": texto, "rect": pygame.Rect(x, y, largura, altura),
@@ -153,7 +152,7 @@ def etiqueta(tela, fontes, texto, x, y, cor, fonte="pequena"):
     return rect.width
 
 
-# ---------------------------------------------------------------- ícones
+
 def desenhar_icone(tela, nome, cx, cy, tam, cor):
     """Desenha um ícone simples (formas do Pygame) centrado em (cx, cy)."""
     r = tam // 2
@@ -221,7 +220,7 @@ def avatar(tela, fontes, cx, cy, raio, nome, cor=COR_AZUL):
     tela.blit(inicial, inicial.get_rect(center=(cx, cy)))
 
 
-# ---------------------------------------------------------------- barras e gráficos
+
 def barra(tela, rect, valor, maximo, cor, fundo=COR_BOTAO_OFF):
     """Barra de progresso horizontal."""
     rect = pygame.Rect(rect)

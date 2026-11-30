@@ -18,7 +18,6 @@ def carregar_recorde(caminho_arquivo):
     except FileNotFoundError:
         return 0
 
-# ---------------------------------------------------------------- ranking
 def carregar_ranking(caminho_arquivo, limite=5):
     """Lê o ranking (linhas 'pontos;dificuldade;reputacao;resultado') ordenado.
 
@@ -52,7 +51,7 @@ def registrar_no_ranking(caminho_arquivo, pontos, dificuldade, reputacao, result
         arquivo.write("{};{};{};{}\n".format(pontos, dificuldade, reputacao, resultado))
 
 
-# ---------------------------------------------------------------- histórico de casos
+
 def salvar_historico_casos(caminho_arquivo, casos):
     """Salva os casos da última partida: 'aluno;decisao;resultado;pontos;suspeita'."""
     with open(caminho_arquivo, "w", encoding="utf-8") as arquivo:

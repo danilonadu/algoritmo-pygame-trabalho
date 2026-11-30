@@ -17,7 +17,7 @@ REP_ACERTO = 5
 REP_ACUSACAO_INJUSTA = -20
 REP_IRREGULARIDADE_IGNORADA = -10
 
-# Tentativas do detector POR DIA (menos tentativas que casos: é preciso escolher!).
+
 DIFICULDADES = {
     "facil": {"nome": "Fácil", "tentativas": 4, "minimo": 60, "bonus": 0,
               "descricao": "Casos evidentes. Quase sempre dá para decidir com o histórico."},

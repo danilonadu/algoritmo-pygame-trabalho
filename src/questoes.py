@@ -33,7 +33,7 @@ TIPOS_SITUACAO = {
     "legitimo_suspeito": "Parece suspeito, mas é legítimo (aluno dedicado, monitor, evolução real).",
 }
 
-# Situações usadas como pistas de roteiro (e documentação do banco).
+
 SITUACOES_SUSPEITAS = [
     "Texto colado de uma só vez em poucos segundos.",
     "Citação de livro ou autor que não existe.",
@@ -50,7 +50,7 @@ SITUACOES_LEGITIMAS = [
     "Aluno que voltou de uma doença e recuperou o rendimento.",
 ]
 
-# Reações do aluno depois da decisão do professor.
+
 REACOES = {
     "aceito_honesto": [
         "Obrigado(a), professor! Estudei bastante.",
@@ -74,7 +74,7 @@ REACOES = {
     ],
 }
 
-# ---------------------------------------------------------------- FÁCEIS
+
 CASOS_FACEIS = [
     {
         "aluno": "Ana Souza", "periodo": 1,
@@ -228,7 +228,7 @@ CASOS_FACEIS = [
     },
 ]
 
-# ---------------------------------------------------------------- MÉDIAS
+
 CASOS_MEDIOS = [
     {
         "aluno": "Felipe Costa", "periodo": 3,
@@ -382,7 +382,6 @@ CASOS_MEDIOS = [
     },
 ]
 
-# ---------------------------------------------------------------- DIFÍCEIS
 CASOS_DIFICEIS = [
     {
         "aluno": "Patrícia Lacerda", "periodo": 7,
