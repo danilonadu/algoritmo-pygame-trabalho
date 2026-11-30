@@ -35,10 +35,7 @@ def executar_jogo():
     relogio = pygame.time.Clock()
     rodando = True
 
-    # 1. Carregando as imagens recortadas do Spritesheet
-
-
-    # Jogador: usando tamanho 110x110 para capturar o quadrado perfeitamente
+  
     player_image = pegar_sprite(CAMINHO_SPRITES, x=110, y=120, width=190, height=190, scale=0.5)
 
     # Gema pequena: usando tamanho 64x64
@@ -46,8 +43,7 @@ def executar_jogo():
 
     # Morcego: usando tamanho 180x120 por causa das asas abertas
     bat_image    = pegar_sprite(CAMINHO_SPRITES, x=905, y=1060, width=200, height=130, scale=0.5)
-    
-    # 2. Criando a estrutura de Sprites usando Dicionários
+  
     jogador = {
         "imagem": player_image,
         "rect": player_image.get_rect(topleft=(100, 100))
@@ -68,7 +64,7 @@ def executar_jogo():
     vidas = 3
     recorde = carregar_recorde(CAMINHO_RECORDE)
 
-    # Loop principal: processa entrada, atualiza estado e renderiza a cena.
+
     while rodando:
         relogio.tick(FPS)
 
@@ -78,7 +74,6 @@ def executar_jogo():
 
         teclas = pygame.key.get_pressed()
 
-        # Movimentação alterando direto os eixos X e Y do retângulo do jogador
         if teclas[pygame.K_LEFT]:
             jogador["rect"].x -= velocidade
         if teclas[pygame.K_RIGHT]:
@@ -88,29 +83,29 @@ def executar_jogo():
         if teclas[pygame.K_DOWN]:
             jogador["rect"].y += velocidade
 
-        # Limitando o jogador dentro das bordas da tela usando as propriedades do Rect
+        
         jogador["rect"].x = limitar_valor(jogador["rect"].x, 0, LARGURA_TELA - jogador["rect"].width)
         jogador["rect"].y = limitar_valor(jogador["rect"].y, 0, ALTURA_TELA - jogador["rect"].height)
 
-        # Verificação de colisão com a Gema (antigo 'item')
+    
         if verificar_colisao(jogador["rect"], gema["rect"]):
             pontos = calcular_pontos(pontos, 10)
 
-            # Move a gema de lugar ao coletar
+         
             gema["rect"].x += 80
             gema["rect"].y += 50
 
-            # Se a gema sair da tela, volta para uma posição segura
+    
             if gema["rect"].x > LARGURA_TELA - gema["rect"].width:
                 gema["rect"].x = 50
             if gema["rect"].y > ALTURA_TELA - gema["rect"].height:
                 gema["rect"].y = 50
 
-        # Verificação de colisão com o Inimigo
+ 
         if verificar_colisao(jogador["rect"], inimigo["rect"]):
             vidas = tomar_dano(vidas, 1)
 
-            # Afasta o inimigo ao colidir
+
             inimigo["rect"].x += 80
             inimigo["rect"].y += 50
 
@@ -119,7 +114,7 @@ def executar_jogo():
             if inimigo["rect"].y > ALTURA_TELA - inimigo["rect"].height:
                 inimigo["rect"].y = 50
 
-        # Regras de fim de jogo e recorde
+    
         if jogador_perdeu(vidas):
             rodando = False
 
@@ -133,7 +128,7 @@ def executar_jogo():
 
         tela.fill(CINZA)
 
-        # Desenhando os elementos na tela passando a imagem e o rect de cada dicionário
+    
         tela.blit(gema["imagem"], gema["rect"])
         tela.blit(inimigo["imagem"], inimigo["rect"])
         tela.blit(jogador["imagem"], jogador["rect"])
