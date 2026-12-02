@@ -1,8 +1,3 @@
-"""Detector de IA: calcula um NÍVEL DE SUSPEITA (nunca uma certeza).
-
-A análise compara a resposta atual com o histórico do aluno. Cada fator
-soma (ou subtrai) pontos; o total vira um indicador de 0 a 100.
-"""
 from src import historico
 from src.funcoes import limitar_valor
 
@@ -13,7 +8,7 @@ AVISO = "Indício, não prova: confirme com evidências."
 
 
 def conteudo_maximo_do_periodo(periodo):
-    """Complexidade (1 a 5) que se espera ver, no máximo, em um período."""
+
     return min(5, 2 + periodo // 3)
 
 
